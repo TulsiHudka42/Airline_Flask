@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reserve Seats for {{ flight.flight_no }}</h2>
+<p>Choose exactly {{ reservation.passengers }} seat(s).</p>
+<form method="post">
+  <div class="seats">
+    {% for rownum, cols_map in grid.items() %}
+      <div class="seat-row">
+        <span class="row-label">{{ rownum }}</span>
+        {% for col in cols %}
+          {% set seat = cols_map.get(col) %}
+          {% if seat and seat.is_reserved == 0 %}
+            <label class="seat">
+              <input type="checkbox" name="seats" value="{{ seat.seat_label }}">
+              <span>{{ seat.seat_label }}</span>
+            </label>
+          {% else %}
+            <span class="seat taken">{{ seat.seat_label if seat else (col ~ rownum) }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <button type="submit">Reserve</button>
+</form>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Account</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Profile</h3>
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Frequent Flyer #:</strong> {{ user.frequent_no }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Phone:</strong> {{ user.phone }}</p>
+    <p><strong>Address:</strong> {{ user.address }}</p>
+    <p><strong>Miles:</strong> {{ user.miles }}</p>
+    <details>
+      <summary>Update Info</summary>
+      <form method="post">
+        <label>Address</label><input name="address" placeholder="New address">
+        <label>Phone</label><input name="phone" placeholder="New phone">
+        <label>Email</label><input type="email" name="email" placeholder="New email">
+        <label>Password</label><input type="password" name="password" placeholder="New password">
+        <button type="submit">Save</button>
+      </form>
+    </details>
+  </div>
+  <div class="card">
+    <h3>Reservations</h3>
+    {% if reservations %}
+      <table>
+        <tr><th>When</th><th>Out</th><th>Back</th><th>Passengers</th><th>Paid By</th><th>Total</th></tr>
+        {% for r in reservations %}
+        <tr>
+          <td>{{ r.created_at }}</td>
+          <td>{{ r.out_no }} ({{ r.out_from }}→{{ r.out_to }})</td>
+          <td>{{ r.back_no }} ({{ r.back_from }}→{{ r.back_to }})</td>
+          <td>{{ r.passengers }}</td>
+          <td>{{ r.paid_by }}</td>
+          <td>${{ '%.2f'|format(r.total_cost) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No reservations yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

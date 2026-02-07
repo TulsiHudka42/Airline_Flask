@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Confirm & Pay</h2>
+<div class="card">
+  <h3>Outbound: {{ out.flight_no }}</h3>
+  <p>{{ out.depart_city }} {{ out.depart_datetime }} → {{ out.arrive_city }} {{ out.arrive_datetime }}</p>
+</div>
+<div class="card">
+  <h3>Return: {{ back.flight_no }}</h3>
+  <p>{{ back.depart_city }} {{ back.depart_datetime }} → {{ back.arrive_city }} {{ back.arrive_datetime }}</p>
+</div>
+<p>Passengers: {{ pax }}</p>
+<p>Miles (total): {{ miles }}</p>
+<p><strong>Total Cost:</strong> ${{ '%.2f'|format(total_cost) }}</p>
+
+<form method="post">
+  <input type="hidden" name="step" value="pay">
+  <input type="hidden" name="pax" value="{{ pax }}">
+  <input type="hidden" name="out_id" value="{{ out.id }}">
+  <input type="hidden" name="back_id" value="{{ back.id }}">
+  <label>Payment Method</label>
+  <select name="method">
+    <option value="card">Credit Card</option>
+    <option value="miles">Pay by Mileage (25,000 miles)</option>
+  </select>
+  <button type="submit">Complete Booking</button>
+</form>
+{% endblock %}

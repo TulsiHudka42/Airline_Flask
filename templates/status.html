@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Flight Status</h2>
+<form method="post">
+  <label>Flight No</label>
+  <input type="text" name="flight_no" placeholder="e.g., AL100">
+  <label>Date</label>
+  <input type="date" name="date">
+  <p>— or —</p>
+  <label>From</label>
+  <select name="depart_city">
+    <option value="">Any</option>
+    {% for c in cities %}<option>{{ c }}</option>{% endfor %}
+  </select>
+  <label>To</label>
+  <select name="arrive_city">
+    <option value="">Any</option>
+    {% for c in cities %}<option>{{ c }}</option>{% endfor %}
+  </select>
+  <label>Date</label>
+  <input type="date" name="date">
+  <button type="submit">Search</button>
+</form>
+
+{% if results %}
+<table>
+  <tr><th>Flight</th><th>Route</th><th>Depart</th><th>Arrive</th><th>Status</th></tr>
+  {% for f in results %}
+    <tr>
+      <td>{{ f.flight_no }}</td>
+      <td>{{ f.depart_city }} → {{ f.arrive_city }}</td>
+      <td>{{ f.depart_datetime }}</td>
+      <td>{{ f.arrive_datetime }}</td>
+      <td><span class="status {{ f.status|lower|replace(' ','-') }}">{{ f.status }}</span></td>
+    </tr>
+  {% endfor %}
+</table>
+{% elif results is not none %}
+<p>No flights matched.</p>
+{% endif %}
+{% endblock %}

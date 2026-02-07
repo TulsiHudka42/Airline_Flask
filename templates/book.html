@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book Flights</h2>
+<form method="post">
+  <input type="hidden" name="step" value="search">
+  <label>From</label>
+  <select name="depart_city" required>
+    {% for c in cities %}<option value="{{ c }}" {{ 'selected' if c==depart_city else '' }}>{{ c }}</option>{% endfor %}
+  </select>
+  <label>To</label>
+  <select name="arrive_city" required>
+    {% for c in cities %}<option value="{{ c }}" {{ 'selected' if c==arrive_city else '' }}>{{ c }}</option>{% endfor %}
+  </select>
+  <label>Departure Date</label>
+  <input type="date" name="depart_date" value="{{ depart_date or '' }}" required>
+  <label>Return Date</label>
+  <input type="date" name="return_date" value="{{ return_date or '' }}" required>
+  <label>Passengers</label>
+  <input type="number" name="passengers" min="1" value="{{ pax or 1 }}" required>
+  <button type="submit">Search</button>
+</form>
+
+{% if departing is defined %}
+  <h3>Departing Flights</h3>
+  {% if departing %}
+  <table>
+    <tr><th></th><th>Flight</th><th>Depart</th><th>Arrive</th><th>Miles</th></tr>
+    {% for f in departing %}
+      <tr>
+        <td><input type="radio" name="out_id" form="priceForm" value="{{ f.id }}" required></td>
+        <td>{{ f.flight_no }}</td>
+        <td>{{ f.depart_city }} — {{ f.depart_datetime }}</td>
+        <td>{{ f.arrive_city }} — {{ f.arrive_datetime }}</td>
+        <td>{{ f.miles }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No departing flights found.</p>{% endif %}
+
+  <h3>Returning Flights</h3>
+  {% if returning %}
+  <table>
+    <tr><th></th><th>Flight</th><th>Depart</th><th>Arrive</th><th>Miles</th></tr>
+    {% for f in returning %}
+      <tr>
+        <td><input type="radio" name="back_id" form="priceForm" value="{{ f.id }}" required></td>
+        <td>{{ f.flight_no }}</td>
+        <td>{{ f.depart_city }} — {{ f.depart_datetime }}</td>
+        <td>{{ f.arrive_city }} — {{ f.arrive_datetime }}</td>
+        <td>{{ f.miles }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No returning flights found.</p>{% endif %}
+
+  <form id="priceForm" method="post">
+    <input type="hidden" name="step" value="price">
+    <input type="hidden" name="pax" value="{{ pax }}">
+    <button type="submit">Price Trip</button>
+  </form>
+{% endif %}
+{% endblock %}

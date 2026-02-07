@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Account Recovery</h2>
+<form method="post">
+  <label>Email</label>
+  <input type="email" name="email" value="{{ email or '' }}" required>
+  {% if show_reset %}
+    <p>Your FF Number: <strong>{{ ff }}</strong></p>
+    <label>New Password</label>
+    <input type="password" name="new_password" required>
+    <button type="submit">Reset Password</button>
+  {% else %}
+    <button type="submit">Lookup</button>
+  {% endif %}
+</form>
+{% endblock %}

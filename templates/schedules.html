@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Flight Schedules</h2>
+<form method="post">
+  <label>From</label>
+  <select name="depart_city" required>
+    {% for c in cities %}<option>{{ c }}</option>{% endfor %}
+  </select>
+  <label>To</label>
+  <select name="arrive_city" required>
+    {% for c in cities %}<option>{{ c }}</option>{% endfor %}
+  </select>
+  <label>Date</label>
+  <input type="date" name="date" required>
+  <label>Earliest Departure Time</label>
+  <input type="time" name="time" value="00:00" required>
+  <button type="submit">Search</button>
+</form>
+
+{% if results %}
+<table>
+  <tr><th>Flight</th><th>Depart</th><th>Arrive</th><th>Seats Available</th></tr>
+  {% for f in results %}
+    <tr>
+      <td>{{ f.flight_no }}</td>
+      <td>{{ f.depart_city }} — {{ f.depart_datetime }}</td>
+      <td>{{ f.arrive_city }} — {{ f.arrive_datetime }}</td>
+      <td>{{ f.seats_available }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% elif results is not none %}
+<p>No matching schedules.</p>
+{% endif %}
+{% endblock %}
